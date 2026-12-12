@@ -1,0 +1,105 @@
+{
+  "schema": 1,
+  "prepared_at": "2026-12-12T21:39:34Z",
+  "line": {
+    "repo": "nsiccha/WebP.jl",
+    "ref": "dogfood",
+    "sha": "fa619e01892d13256e01b0bb0d4053b02c062f75"
+  },
+  "upstream": {
+    "repo": "stemann/WebP.jl",
+    "ref": "master",
+    "sha": "3761a3e3acdceab0e9d1dad3b7c9fa1b99b373ab"
+  },
+  "problems": [
+    {
+      "id": "cenum-1",
+      "title": "WebP with CEnum 1",
+      "summary": "The CEnum bound in WebP 0.1.3 excludes environments that require CEnum 1. The change retains the earlier supported versions.",
+      "role": "fix",
+      "upstream_refs": [],
+      "draft": {
+        "title": "Allow CEnum 1",
+        "body": "CEnum 1.0.0 was registered in General on 14 October 2026. WebP 0.1.3 declares\n\n```toml\n[compat]\nCEnum = \"0.4, 0.5\"\n```\n\nso every environment that contains WebP is held at CEnum 0.5.\n\n### Request\n\nWiden the bound to `CEnum = \"0.4, 0.5, 1\"` and tag a release.\n\n### What CEnum 1 changes\n\nThe release lists four breaking changes: Julia 1.6 or later is required; arithmetic and bitwise operators that mix a `@cenum` value with an integer follow Julia's integer promotion rules, and shifts keep the type of the left operand; `hash(x)` equals `hash(Integer(x))`; and a value without a name prints as `T(value)`.\n\nWebP uses CEnum for the thirteen `@cenum` definitions in `src/Wrapper.jl`.\n\n### What was checked\n\n- With only the compat bound changed ([commit](https://github.com/nsiccha/WebP.jl/commit/fa619e01892d13256e01b0bb0d4053b02c062f75)), WebP 0.1.3 precompiles with `Pkg.precompile(strict = true)` and loads with CEnum 1.0.0 on Julia 1.10.12, Linux x86_64. The checked tree also contains the FixedPointNumbers 0.9 bound from #26.\n- Not checked: the package's own test suite with CEnum 1, and whether any code relies on the old operator behaviour. CI on a pull request would settle the first.\n\nThe one-line change is the commit linked above, if a pull request is welcome.\n",
+        "prepared_at": "2026-12-12T21:13:22Z"
+      },
+      "fix": {
+        "originals": [
+          "fa619e01892d13256e01b0bb0d4053b02c062f75"
+        ],
+        "commits": []
+      },
+      "depends_on": [],
+      "requires": [],
+      "validation": [
+        {
+          "base": "fa619e01892d13256e01b0bb0d4053b02c062f75",
+          "tests": [
+            "Pkg.precompile with strict=true",
+            "Load WebP",
+            "Compare package tree with Manifest"
+          ],
+          "result": "passed",
+          "detail": "WebP 0.1.3 loaded from the exact pinned tree on Linux x86_64. This check allows cache reuse. Tested with a patched Julia 1.10.12 build.",
+          "julia": "1.10.12"
+        },
+        {
+          "base": "fa619e01892d13256e01b0bb0d4053b02c062f75",
+          "tests": [
+            "Pkg.precompile with strict=true",
+            "Load WebP",
+            "Compare package tree with Manifest"
+          ],
+          "result": "passed",
+          "detail": "WebP 0.1.3 loaded from the exact pinned tree on Linux x86_64. This check allows cache reuse. Repeated in the second graphics project. Tested with a patched Julia 1.10.12 build.",
+          "julia": "1.10.12"
+        }
+      ]
+    },
+    {
+      "id": "fixedpoint-09",
+      "title": "WebP with FixedPointNumbers 0.9",
+      "summary": "The compatibility range in WebP 0.1.3 prevents resolving FixedPointNumbers 0.9 alongside this package.",
+      "role": "fix",
+      "upstream_refs": [
+        {
+          "url": "https://github.com/stemann/WebP.jl/pull/26",
+          "relation": "related"
+        }
+      ],
+      "draft": null,
+      "fix": {
+        "originals": [
+          "dc1a7f374f66164cd8e92c8ed22a37d53dc61669"
+        ],
+        "commits": []
+      },
+      "depends_on": [],
+      "requires": [],
+      "validation": [
+        {
+          "base": "fa619e01892d13256e01b0bb0d4053b02c062f75",
+          "tests": [
+            "Pkg.precompile with strict=true",
+            "Load WebP",
+            "Compare package tree with Manifest"
+          ],
+          "result": "passed",
+          "detail": "WebP 0.1.3 loaded from the exact pinned tree on Linux x86_64. This check allows cache reuse. Tested with a patched Julia 1.10.12 build.",
+          "julia": "1.10.12"
+        },
+        {
+          "base": "fa619e01892d13256e01b0bb0d4053b02c062f75",
+          "tests": [
+            "Pkg.precompile with strict=true",
+            "Load WebP",
+            "Compare package tree with Manifest"
+          ],
+          "result": "passed",
+          "detail": "WebP 0.1.3 loaded from the exact pinned tree on Linux x86_64. This check allows cache reuse. Repeated in the second graphics project. Tested with a patched Julia 1.10.12 build.",
+          "julia": "1.10.12"
+        }
+      ]
+    }
+  ]
+}
